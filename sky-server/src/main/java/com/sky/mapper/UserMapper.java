@@ -12,4 +12,6 @@ public interface UserMapper {
     User getUserByOpenid(String openid);
     
     void insertUser(User user);
+
+    User getUserById(Long currentId);
 }

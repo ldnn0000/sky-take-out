@@ -53,3 +53,10 @@ sky:
   wechat:
     appid: ${sky.wechat.appid}
     secret: ${sky.wechat.secret}
+    mchid: ${sky.wechat.mchid}                                   # 商户号（原文冒号前有空格，建议改成 mchid:）
+    mchSerialNo: ${sky.wechat.mchSerialNo}                        # 商户 API 证书序列号
+    privateKeyFilePath: ${sky.wechat.privateKeyFilePath}          # 商户私钥文件路径 apiclient_key.pem
+    apiV3Key: ${sky.wechat.apiV3Key}                              # APIv3 密钥（32 位）
+    weChatPayCertFilePath: ${sky.wechat.weChatPayCertFilePath}    # 微信支付平台证书路径
+    notifyUrl: ${sky.wechat.notifyUrl}                            # 支付结果回调地址
+    refundNotifyUrl: ${sky.wechat.refundNotifyUrl}                # 退款结果回调地址
