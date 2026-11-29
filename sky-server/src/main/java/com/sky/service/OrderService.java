@@ -25,7 +25,7 @@ public interface OrderService {
 
     PageResult conditionSearch(OrdersPageQueryDTO ordersPageQueryDTO);
 
-    PageResult getHistoryOrders();
+    PageResult getHistoryOrders(OrdersPageQueryDTO ordersPageQueryDTO);
 
     void repetitionOrder(Long id);
 }

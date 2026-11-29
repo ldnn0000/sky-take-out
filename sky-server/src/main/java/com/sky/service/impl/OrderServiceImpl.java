@@ -218,9 +218,10 @@ public class OrderServiceImpl implements OrderService {
     }
     
     @Override
-    public PageResult getHistoryOrders() {
-        PageHelper.startPage(1, 10);
-        Page<Orders> page = orderMapper.page(new OrdersPageQueryDTO());
+    public PageResult getHistoryOrders(OrdersPageQueryDTO ordersPageQueryDTO) {
+        ordersPageQueryDTO.setUserId(BaseContext.getCurrentId());
+        PageHelper.startPage(ordersPageQueryDTO.getPage(), ordersPageQueryDTO.getPageSize());
+        Page<Orders> page = orderMapper.page(ordersPageQueryDTO);
         // 遍历page，构建OrderDishes字段
         List<OrderVO> list = page.getResult().stream()
                 .map(order -> {
@@ -244,16 +245,19 @@ public class OrderServiceImpl implements OrderService {
         if (order == null) {
             throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
         }
-        // 构建新订单
-        order.setOrderTime(LocalDateTime.now());
-        order.setStatus(Orders.PENDING_PAYMENT);
-        order.setPayStatus(Orders.UN_PAID);
-        order.setNumber(String.valueOf(System.currentTimeMillis()));
-        orderMapper.insert(order);
-        // 构建订单详情
+
         List<OrderDetail> orderDetailList = orderDetailMapper.getDetailsByOrderId(id);
-        orderDetailList.forEach(orderDetail -> orderDetail.setOrderId(order.getId()));
-        orderDetailMapper.insertBatch(orderDetailList);
+        // 将订单详情重新回显到购物车
+        orderDetailList.forEach(orderDetail -> {
+            ShoppingCart cart = new ShoppingCart();
+            cart.setUserId(BaseContext.getCurrentId());
+            cart.setDishId(orderDetail.getDishId());
+            cart.setSetmealId(orderDetail.getSetmealId());
+            cart.setDishFlavor(orderDetail.getDishFlavor());
+            cart.setNumber(orderDetail.getNumber());
+            cart.setAmount(orderDetail.getAmount());
+            shoppingCartMapper.insert(cart);
+        });
     }
 
     private static List<OrderDetail> getOrderDetails(List<ShoppingCart> shoppingCartList, Orders order) {
