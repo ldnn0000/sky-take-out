@@ -19,6 +19,12 @@
                 tableware_number = #{tablewareNumber}, tableware_status = #{tablewareStatus}
         where id = #{id}
     </update>
+    <update id="markPaid">
+        update orders
+        set status = #{order.status}, pay_status = #{order.payStatus}, checkout_time = #{order.checkoutTime}
+        where id = #{order.id} and user_id = #{order.userId}
+          and status = #{pendingStatus} and pay_status = #{unpaidStatus}
+    </update>
     <select id="getById" resultType="com.sky.entity.Orders">
         select * from orders where id = #{orderId}
     </select>
@@ -28,6 +34,9 @@
     <select id="page" resultType="com.sky.entity.Orders">
         select * from orders
         <where>
+            <if test="userId != null">
+                user_id = #{userId}
+            </if>
             <if test="number != null and number != ''">
                 and number like concat('%', #{number}, '%')
             </if>
@@ -42,5 +51,8 @@
             </if>
         </where>
         order by id desc
+    </select>
+    <select id="getByStatusAndOrderTimeLT" resultType="com.sky.entity.Orders">
+        select * from orders where status = #{status} and order_time &lt; #{orderTime}
     </select>
 </mapper>
