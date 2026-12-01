@@ -53,4 +53,8 @@ public interface OrderMapper {
     
     List<GoodsSalesDTO> getTopSalesGoods(@Param("begin") LocalDateTime begin,
                                           @Param("end") LocalDateTime end);
+    
+    Integer countByMap(Map map);
+
+    Double sumByMap(Map map);
 }

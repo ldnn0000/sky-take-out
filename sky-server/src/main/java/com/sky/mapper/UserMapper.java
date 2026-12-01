@@ -26,4 +26,6 @@ public interface UserMapper {
     Long countByCreateTimeLT(@Param("createTime") LocalDateTime createTime);
 
     List<Map<String, Object>> sumUserGroupByDate(LocalDateTime beginTime, LocalDateTime endTime);
+
+    Integer countByMap(Map map);
 }
