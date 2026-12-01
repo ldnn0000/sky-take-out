@@ -18,6 +18,7 @@ import com.sky.vo.OrderStatisticsVO;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
 import com.sky.websocket.WebSocketServer;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -30,6 +31,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
+@Slf4j
 public class OrderServiceImpl implements OrderService {
     @Autowired
     private OrderMapper orderMapper;
@@ -370,6 +372,21 @@ public class OrderServiceImpl implements OrderService {
         String json = JSONObject.toJSONString(map);
         // 发送消息到WebSocket客户端
         webSocketServer.sendToAllClient(json);
+    }
+    
+    @Override
+    public void reminderOrder(Long id) {
+        Orders order = orderMapper.getById(id);
+        if (order == null) {
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
+        // 发送催单消息到WebSocket客户端
+        log.info("催单订单：{}", order);
+        Map<String, Object> map = new HashMap<>();
+        map.put("type", 2);
+        map.put("orderId", id);
+        map.put("content", "订单号：" + order.getNumber());
+        webSocketServer.sendToAllClient(JSONObject.toJSONString(map));
     }
 
 

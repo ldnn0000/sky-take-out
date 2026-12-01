@@ -45,4 +45,5 @@ public interface OrderService {
      */
     void paySuccess(String outTradeNo);
 
+    void reminderOrder(Long id);
 }

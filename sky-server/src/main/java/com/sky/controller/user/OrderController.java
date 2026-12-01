@@ -71,5 +71,10 @@ public class OrderController {
     public Result<Long> mockPayment(@RequestBody OrdersPaymentDTO ordersPaymentDTO) {
         return Result.success(orderService.mockPayment(ordersPaymentDTO.getOrderNumber()));
     }
-
+    
+    @GetMapping("/reminder/{id}")
+    public Result reminder(@PathVariable Long id) {
+        orderService.reminderOrder(id);
+        return Result.success();
+    }
 }

@@ -9,4 +9,22 @@
     <select id="getUserById" resultType="com.sky.entity.User">
         select * from user where id = #{id}
     </select>
+    <select id="countByCreateTimeLT" resultType="java.lang.Long">
+        select count(*) from user where create_time &lt; #{createTime}
+    </select>
+    <select id="sumUserGroupByDate" resultType="java.util.Map">
+        select DATE_FORMAT(create_time, '%Y-%m-%d') as createDate, 
+               count(*) as user_count
+        from user
+        <where>
+            <if test="beginTime != null">
+                create_time &gt;= #{beginTime}
+            </if>
+            <if test="endTime != null">
+                and create_time &lt;= #{endTime}
+            </if>
+        </where>
+        group by DATE_FORMAT(create_time, '%Y-%m-%d')
+        order by createDate
+    </select>
 </mapper>
